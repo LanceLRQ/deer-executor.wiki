@@ -1,65 +1,71 @@
 <h1 align="center">Deer Executor</h1>
 <p align="center">一个基于Go语言实现的代码评测工具</p>
 
-简体中文 | [English](./README-en_US.md)
-
-## ✨ 特性
- - 以CLI方式运行，不需要OJ平台；
- - 支持多种编程语言程序的判定，你可以自行扩展更多的语言；
- - 支持将题目配置和数据打包，随处都能一行命令运行评测；
- - 支持支持评测结果压缩打包，便于OJ存档和回放；
- - 支持Linux和MacOS平台，如果你感兴趣可以帮我实现Windows平台的代码;-)。
- 
-## 🔨 开发进度
-
- - ✅ 接入CLI
- - ✅ 多语言支持
- - ✅ 多评测方式
- - ✅ 完整评测流程支持
- - ✅ 评测结果打包并签名
- - ✅ 题目配置和数据打包功能
- - ➡  编写文档
- - 🔲 安全沙箱
- - 🔲 评测结果查看工具
-
-## 🤝 鸣谢
-
-感谢 [Loco's runner](https://github.com/dojiong/Lo-runner) 的作者，为本程序提供了黑盒评测的实现思路。
-
-感谢我的同学Wolf Zheng和Tosh Qiu提出的交互式评测的需求和基本工作流程的描述。
-
-感谢[北京师范大学(珠海校区)](http://www.bnuz.edu.cn)[信息技术学院](http://itc.bnuz.edu.cn)对WeJudge项目的支持，感谢[北师珠ACM协会](http://acm.bnuz.edu.cn)，感谢WeJudge团队每一位成员的付出。
-
-感谢以下博客、开源项目等为本项目提供参考学习的资料。（不分顺序）
-
-1. [JanBox的小站](https://boxjan.com/)
-2. [VOJ](https://github.com/hzxie/voj)
-3. [QDUOJ-Judger](https://github.com/QingdaoU/Judger)
-
-...
+简体中文 | ~~[English(in progress)](./Home.md)~~
 
 
-## 🔗 相关链接
+## ⚙️ 安装和编译
+  ```
+  $ git clone https://github.com/LanceLRQ/deer-executor.git
+  $ cd deer-executor
+  $ go get
+  $ go run main.go
+  ```
 
-📃 我的博客：[https://www.lanrongqi.com](https://www.lanrongqi.com)
+## 🖥️ 开始使用
 
-《从零开始的代码评测系统设计与实践》序列
+### 🎈 运行“A+B”问题
 
-1. [序](https://www.lanrongqi.com/2020/07/online-judge-development-0/)
-2. [判题机篇-进程和输入输出](https://www.lanrongqi.com/2020/07/online-judge-development-1/)
-3. [判题机篇-资源占用与限制](https://www.lanrongqi.com/2020/08/online-judge-development-2/)
-4. [判题机篇-运行结果处理](https://www.lanrongqi.com/2020/08/online-judge-development-3/)
-4. [判题机篇-特殊评测](https://www.lanrongqi.com/2020/08/online-judge-development-4/)
+1. **运行一次简单的评测**
 
-🖥️ WeJudge程序设计课程在线判题辅助教学平台：
+    ```
+    $ go run main.go run --config ./data/problems/APlusB/problem.json ./data/codes/APlusB/ac.c
+    ```
 
-[https://www.wejudge.net](https://www.wejudge.net) 
+    *`./data/codes/APlusB`目录下提供了各种情况的测试代码，你可以测试判题机的工作状态和判题的准确性。*
 
-[https://oj.bnuz.edu.cn](https://oj.bnuz.edu.cn)
+    *\*默认的数据工作目录以配置文件所在的目录为准，本例中`./data/codes/APlusB`会被视作工作目录。配置中的文件名均为相对路径，如`0.in`会被解析成`./data/codes/APlusB/0.in`；`../0.in`会被解析成`./data/codes/0.in`等。*
+    
+    *\**最终所有文件路径都会被解析成绝对路径，故特判程序收到的运行参数中所有地址均为绝对路径的地址*
 
-[WeJudge 1.0开源代码](https://github.com/LanceLRQ/wejudge)
+2. **运行评测并持久化到文件**
 
-**本项目基于GPLv3协议开源，欢迎各位开发者以非商业目的使用和开发本程序，使用过程中如果遇到什么问题，请发Issue一起讨论哦！**
+    ```
+    $ go run main.go run --config ./data/problems/APlusB/problem.json --persistence ./result ./data/codes/APlusB/ac.c
+    ```
 
-## License
-[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2FLanceLRQ%2Fdeer-executor.svg?type=large)](https://app.fossa.io/projects/git%2Bgithub.com%2FLanceLRQ%2Fdeer-executor?ref=badge_large)
+3. **运行评测并持久化到文件（带签名和数字校验）**
+
+    ```
+    $ go run main.go run --config ./data/problems/APlusB/problem.json --persistence ./result --sign --key YOUR_GPG_KEY_FILE ./data/codes/APlusB/ac.c
+    ```
+
+    *\*此步骤会在控制台提示GPG密钥文件保护密码(passpharse)，你可以通过--passphrase参数直接传入，但不建议。*
+
+### 📦 构建“A+B问题”的数据包
+
+```
+$ go run main.go pack --sign --key YOUR_GPG_KEY_FILE ./data/problems/APlusB/problem.json ./a+b.problem 
+```
+*\*此步骤会在控制台提示GPG密钥文件保护密码(passpharse)*
+
+*\**如果不需要对数据包进行签名，去掉--sign参数和--key参数即可，程序默认会给数据包做简单的SHA-256校验*
+
+### ⛳ 通过“A+B问题”的数据包，运行评测
+
+```
+$ go run main.go run --config ./a+b.problem ./data/codes/APlusB/ac.c
+或者
+$ go run main.go run --config ./a+b.problem --work-dir /tmp/a+b ./data/codes/APlusB/ac.c
+```
+运行评测时，--config参数支持识别是否为题目数据包文件。通过--work-dir参数设定数据包释放的工作目录，目录下相同的内容将被覆盖；如果不设置，默认使用`/tmp/<uuid4()>`作为工作目录，并在工作完成后删除该目录。
+
+*\*此功能的设计初衷是希望用户能够更轻松通过CLI运行判题，题目数据包可以由OJ按照对应的格式导出，便于分发。*
+
+*\**如果将判题机用于OJ，则不建议使用数据包的方式运行题目，因为同一个题目重复的解包过程会带来更多资源开销。建议OJ自己管理题目数据(类似`./data/problems`目录一样)，然后通过problem.json*
+
+### 💡 更多用法
+
+    文档正在编辑中...
+
+    
