@@ -3,69 +3,42 @@
 
 简体中文 | ~~[English(in progress)](./Home.md)~~
 
+## ✨ 特性
+ - 以CLI方式运行，不需要OJ平台；
+ - 支持多种编程语言程序的判定，你可以自行扩展更多的语言；
+ - 支持将题目配置和数据打包，随处都能一行命令运行评测；
+ - 支持评测结果压缩打包，便于OJ存档和回放；
+ - 支持使用Testlib作为出题工具；
+ - 基于Linux和Mac OS平台。
 
 ## ⚙️ 安装和编译
-  ```
-  $ git clone https://github.com/LanceLRQ/deer-executor.git
-  $ cd deer-executor
-  $ go get
-  $ go run main.go
-  ```
-
-## 🖥️ 开始使用
-
-### 🎈 运行“A+B”问题
-
-1. **运行一次简单的评测**
-
-    ```
-    $ go run main.go run --config ./data/problems/APlusB/problem.json ./data/codes/APlusB/ac.c
-    ```
-
-    *`./data/codes/APlusB`目录下提供了各种情况的测试代码，你可以测试判题机的工作状态和判题的准确性。*
-
-    *\*默认的数据工作目录以配置文件所在的目录为准，本例中`./data/codes/APlusB`会被视作工作目录。配置中的文件名均为相对路径，如`0.in`会被解析成`./data/codes/APlusB/0.in`；`../0.in`会被解析成`./data/codes/0.in`等。*
+  
+请先确定当前环境为Linux或Mac OS环境，并且安装好`golang(1.13+)`、`gcc`和`g++`
+```
+$ git clone https://github.com/LanceLRQ/deer-executor.git
+$ cd deer-executor
+$ go get
+$ go run main.go
+```
+也可以访问本项目的Github Action下载编译好的二进制包（暂时只有Linux版本）。
+  
+## CLI支持的命令和方法
     
-    *\**最终所有文件路径都会被解析成绝对路径，故特判程序收到的运行参数中所有地址均为绝对路径的地址*
-
-2. **运行评测并持久化到文件**
-
-    ```
-    $ go run main.go run --config ./data/problems/APlusB/problem.json --persistence ./result ./data/codes/APlusB/ac.c
-    ```
-
-3. **运行评测并持久化到文件（带签名和数字校验）**
-
-    ```
-    $ go run main.go run --config ./data/problems/APlusB/problem.json --persistence ./result --sign --key YOUR_GPG_KEY_FILE ./data/codes/APlusB/ac.c
-    ```
-
-    *\*此步骤会在控制台提示GPG密钥文件保护密码(passpharse)，你可以通过--passphrase参数直接传入，但不建议。*
-
-### 📦 构建“A+B问题”的数据包
+CLI使用`github.com/urfave/cli`实现，查看帮助可以直接通过`--help`参数查看
 
 ```
-$ go run main.go pack --sign --key YOUR_GPG_KEY_FILE ./data/problems/APlusB/problem.json ./a+b.problem 
+Deer Executor - An executor for online judge.
+
+USAGE:
+   deer-executor [global options] command [command options] [arguments...]
+
+COMMANDS:
+   run, r       运行评测
+   init, i      初始化一个题目工作目录
+   generate, g  快速生成相关的配置文件模板
+   package, a   题目打包管理工具
+   problem, p   题目工作目录管理工具
+   help, h      获取帮助
 ```
-*\*此步骤会在控制台提示GPG密钥文件保护密码(passpharse)*
 
-*\**如果不需要对数据包进行签名，去掉--sign参数和--key参数即可，程序默认会给数据包做简单的SHA-256校验*
-
-### ⛳ 通过“A+B问题”的数据包，运行评测
-
-```
-$ go run main.go run --config ./a+b.problem ./data/codes/APlusB/ac.c
-或者
-$ go run main.go run --config ./a+b.problem --work-dir /tmp/a+b ./data/codes/APlusB/ac.c
-```
-运行评测时，--config参数支持识别是否为题目数据包文件。通过--work-dir参数设定数据包释放的工作目录，目录下相同的内容将被覆盖；如果不设置，默认使用`/tmp/<uuid4()>`作为工作目录，并在工作完成后删除该目录。
-
-*\*此功能的设计初衷是希望用户能够更轻松通过CLI运行判题，题目数据包可以由OJ按照对应的格式导出，便于分发。*
-
-*\**如果将判题机用于OJ，则不建议使用数据包的方式运行题目，因为同一个题目重复的解包过程会带来更多资源开销。建议OJ自己管理题目数据(类似`./data/problems`目录一样)，然后通过problem.json*
-
-### 💡 更多用法
-
-    文档正在编辑中...
-
-    
+你可以在侧栏获取各个命令对应的详细用法。
