@@ -1,10 +1,8 @@
-
-[主页](Home.md)
-
-* [[开始使用|Simple-Guide.md]]
-* [[目录说明|Folder.md]]
+* [[主页|Home]]
+* [[开始使用|Simple-Guide]]
+* [[目录说明|Folder]]
 * CLI使用说明
-    * [[run 运行评测|CLI-Run.md]]
+    * [[run 运行评测|CLI-Run]]
 
 
 
