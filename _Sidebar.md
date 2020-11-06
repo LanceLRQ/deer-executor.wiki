@@ -4,7 +4,7 @@
 * [[开始使用|Simple-Guide.md]]
 * [[目录说明|Folder.md]]
 * CLI使用说明
-    * [[`run` 运行评测|CLI-Run.md]]
+    * [[run 运行评测|CLI-Run.md]]
 
 
 
