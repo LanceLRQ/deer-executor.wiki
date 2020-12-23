@@ -3,8 +3,8 @@
 * [[目录说明|Folder]]
 * CLI使用说明
     * [[run 运行评测|CLI-Run]]
-
-
+    * [[package 题包管理|CLI-Package]]
+    * [[problem 题目管理|CLI-Problem]]
 
 **相关技术文章**
 

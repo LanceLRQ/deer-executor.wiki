@@ -1,6 +1,5 @@
-## 打包题目数据
+## 题包管理
 
-### 帮助概览
 ```
 NAME:
    Deer Executor - problem package manager
@@ -18,7 +17,7 @@ OPTIONS:
    --help, -h  show help (default: false)
 ```
 
-### `build` 打包一个可以独立运行评测的题目包
+### `build` 打包一个可以独立运行评测的题包
 ---
 
 ```
@@ -37,7 +36,7 @@ OPTIONS:
 #### 参数列表
 
 `configs_file`  题目的配置文件所在路径
-`output_file`   题目包输出路径
+`output_file`   题包输出路径
 
 #### 选项参数说明
 
@@ -45,7 +44,7 @@ OPTIONS:
 - `--gpg-key <GPG私钥文件>` 设置GPG私钥文件的地址
 - `--passphrase 密码` 通过参数告知GPG私钥的密码（如果你在命令行里操作，出于安全考虑建议不要使用这个参数）
 
-### `unpack` 打包一个可以独立运行评测的题目包
+### `unpack` 解压题包到文件夹
 ---
 
 ```
@@ -61,14 +60,14 @@ OPTIONS:
 ```
 #### 参数列表
 
-`package_file`  题目包文件所在路径
+`package_file`  题包文件所在路径
 `output_dir`    题目包输出路径
 
 #### 选项参数说明
 
 - `--no-validate` 解包时不进行签名校验
 
-### `info` 打包一个可以独立运行评测的题目包
+### `info` 查看题包内的评测信息
 ---
 
 ```
@@ -84,9 +83,9 @@ OPTIONS:
 ```
 #### 参数列表
 
-`package_file`  题目包文件所在路径
+`package_file`  题包文件所在路径
 
 #### 选项参数说明
 
-- `--sign` 输出签名信息
+- `--sign` 仅查看签名信息
 
