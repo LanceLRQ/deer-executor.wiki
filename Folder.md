@@ -66,6 +66,8 @@
 │   ├── bits
 │   │   └── stdc++.h
 │   └── testlib.h
+│   └── example							# 生成题目数据的模板，题包文件
+│   │   └── a+b							
 ├── main.go                 # 主程序入口
 └── test                    # 单元测试
     ├── a_plus_b_test.go

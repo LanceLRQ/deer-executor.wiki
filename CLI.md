@@ -1,0 +1,28 @@
+# CLI 
+
+```
+NAME:
+   Deer Executor - An executor for online judge.
+
+USAGE:
+   deer-executor [global options] command [command options] [arguments...]
+
+COMMANDS:
+   run, r      run code judging
+   example, e  generate all kinds of configuration files
+   new, n      create a new problem with example
+   package     package manager
+   problem, p  problem manager
+   help, h     Shows a list of commands or help for one command
+
+GLOBAL OPTIONS:
+   --help, -h  show help (default: false)
+```
+
+## 功能说明
+
+- `run` 运行评测
+- `example` 
+- `new` 基于默认模板创建题目工程
+- `package` 题包管理
+- `problem` 

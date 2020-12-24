@@ -1,6 +1,5 @@
 ## 运行评测
 
-### 帮助概览
 ```
 NAME:
    Deer Executor - run code judging
@@ -24,7 +23,6 @@ OPTIONS:
    --session-root value                               setup session root dir
    --library value                                    library root for special judge, contains "testlib.h" and "bits/stdc++.h" etc. (default: "./lib")
    --help, -h                                         show help (default: false)
-
 ```
 ### 参数列表
 
