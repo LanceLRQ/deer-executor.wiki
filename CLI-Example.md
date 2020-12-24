@@ -16,13 +16,15 @@ OPTIONS:
    --help, -h  show help (default: false)
 ```
 
-- `config` [生成题目配置文件](#生成题目配置文件)
-- `compiler` [生成编译器配置信息](#生成编译器配置信息)
-- `jit_memory` [生成JIT虚拟机的基础内存大小配置](#生成JIT虚拟机的基础内存大小配置)
+### 子命令
+
+- `config` [生成题目配置文件](#config-生成题目配置文件)
+- `compiler` [生成编译器配置信息](#compiler-生成编译器配置信息)
+- `jit_memory` [生成JIT虚拟机的基础内存大小配置](#jit_memory-生成JIT虚拟机的基础内存大小配置)
 
 
 
-### 生成题目配置文件
+### `config` 生成题目配置文件
 
 ---
 
@@ -144,9 +146,7 @@ OPTIONS:
 
 
 
-
-
-### 生成编译器配置信息
+### `compiler` 生成编译器配置信息
 
 ---
 
@@ -192,7 +192,7 @@ OPTIONS:
 
 
 
-### 生成JIT虚拟机的基础内存大小配置
+### `jit_memory` 生成JIT虚拟机的基础内存大小配置
 
 ---
 

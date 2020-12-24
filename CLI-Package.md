@@ -17,6 +17,12 @@ OPTIONS:
    --help, -h  show help (default: false)
 ```
 
+### 子命令
+
+- `build` [打包一个可以独立运行评测的题包](#build-打包一个可以独立运行评测的题包)
+- `unpack` [解压题包到文件夹](#unpack-解压题包到文件夹)
+- `info` [查看题包内的评测信息](#info-查看题包内的评测信息)
+
 
 
 ### `build` 打包一个可以独立运行评测的题包
