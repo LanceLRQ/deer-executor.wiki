@@ -22,7 +22,7 @@ GLOBAL OPTIONS:
 ## 功能说明
 
 - `run` 运行评测
-- `example` 
+- `example` 生成配置文件样例
 - `new` 基于默认模板创建题目工程
 - `package` 题包管理
-- `problem` 
+- `problem` 题目工程管理

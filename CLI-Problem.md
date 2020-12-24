@@ -1,4 +1,4 @@
-## 题目管理
+## 题目工程管理
 ```
 NAME:
    Deer Executor - problem workdir manager
@@ -16,6 +16,13 @@ COMMANDS:
 OPTIONS:
    --help, -h  show help (default: false)
 ```
+
+### 子命令
+
+- `build` [构建二进制程序](#build-构建二进制程序)
+- `generate` [生成测试数据](#generate-生成测试数据)
+- `validate` [运行Testlib的validator](#validate-运行Testlib的validator)
+- `checker` [运行特判检查器](#checker-运行特判检查器)
 
 
 

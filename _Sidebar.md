@@ -6,7 +6,7 @@
     * [[run 运行评测|CLI-Run]]
     * [[example 生成配置文件样例|CLI-Example]]
     * [[package 题包管理|CLI-Package]]
-    * [[problem 题目管理|CLI-Problem]]
+    * [[problem 题目工程管理|CLI-Problem]]
 
 **相关技术文章**
 
