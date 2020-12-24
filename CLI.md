@@ -1,4 +1,6 @@
-# CLI 
+# CLI
+
+CLI使用`github.com/urfave/cli`实现，查看帮助可以直接通过`--help`参数查看
 
 ```
 NAME:
