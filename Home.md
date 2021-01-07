@@ -17,9 +17,10 @@
 
 ```bash
 $ go get github.com/LanceLRQ/deer-executor
+$ deer-executor
 ```
 
-也可以访问Releases页面下载编译好的二进制包
+此时，因为没有`lib`文件夹，部分功能可能无法使用。可以访问Releases页面下载编译好的二进制包。
 
 **二次开发：**
 
