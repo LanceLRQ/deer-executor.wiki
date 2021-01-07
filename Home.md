@@ -13,9 +13,20 @@
 
 ## ⚙️ 安装和编译
 
-请先确定当前环境为Linux或Mac OS环境，并且安装好`golang(1.13+)`、`gcc`和`g++`。假设当前用户目录为`/Users/lancelrq/github`
+**开箱即用：**
+
 ```bash
-$ cd /Users/lancelrq/github
+$ go get github.com/LanceLRQ/deer-executor
+```
+
+也可以访问Releases页面下载编译好的二进制包
+
+**二次开发：**
+
+请先确定当前环境为Linux或Mac OS环境，并且安装好`golang(1.13+)`、`gcc`和`g++`。假设当前用户目录为`/Users/lancelrq/github`
+
+```bash
+$ cd ~/github
 $ git clone https://github.com/LanceLRQ/deer-executor.git
 $ cd deer-executor
 $ go get
@@ -26,13 +37,10 @@ $ go run main.go
 因为判题机有个包依赖`deer-common`，用于存放一些公共的定义和工具函数。先从[github](github.com/LanceLRQ/deer-common)把它克隆下来，然后做软链接到`./pkg`下
 
 ```bash
-$ cd /Users/lancelrq/github
+$ cd ~/github
 $ git clone git@github.com:LanceLRQ/deer-common.git
-$ ln -s /Users/lancelrq/github/deer-common /Users/lancelrq/github/deer-executor/pkg/deer-common
+$ ln -s ~/github/deer-common ~/github/deer-executor/pkg/deer-common
 ```
 
 然后再返回deer-executor目录下运行或者编译程序吧。
 
-
-
-*也可以访问本项目的Github Action下载编译好的二进制包（暂时只有Linux版本）*
