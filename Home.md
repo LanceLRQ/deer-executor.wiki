@@ -1,7 +1,7 @@
 <h1 align="center">Deer Executor</h1>
 <p align="center">一个基于Go语言实现的代码评测工具</p>
 
-简体中文 | ~~[English(in progress)](./Home.md)~~
+
 
 ## ✨ 特性
  - 以CLI方式运行，不需要OJ平台；
@@ -16,7 +16,7 @@
 **开箱即用：**
 
 ```bash
-$ go get github.com/LanceLRQ/deer-executor
+$ go get github.com/LanceLRQ/deer-executor/v2
 $ deer-executor
 ```
 
