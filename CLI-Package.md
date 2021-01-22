@@ -42,7 +42,7 @@ OPTIONS:
    --passphrase value, -p value, --password value, --pwd value  GPG private key passphrase
    --help, -h                                                   show help (default: false)
 ```
-打包会以`configs_file`文件位置为工作目录，将其下的子文件夹（bin除外），封装成一个独立的题包文件。
+默认的工作目录是以`configs_file`所在的目录，即`work_dir := path.Dir(configs_file)`。打包功能会将工作文件夹内的所有文件和文件夹（bin除外），封装成一个独立的题包文件。
 
 因为不能预知这个题包会在什么样的操作系统环境上运行，所以原则上不建议在题包里存放编译好的二进制文件。在出题的时候，你可以使用[`problem`](CLI-Problem.md)工具来进行编译，编译结果将存放在工作目录下的bin文件夹里。而在运行评测时，deer-executor会自动进行相关编译工作。
 

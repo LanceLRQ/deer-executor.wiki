@@ -24,6 +24,8 @@ OPTIONS:
 - `validate` [运行Testlib的validator](#validate-运行Testlib的validator)
 - `checker` [运行特判检查器](#checker-运行特判检查器)
 
+**注意：**为了配合打包功能，并且规范文件存放，默认的工作目录是`configs_file`所在的目录。即`work_dir := path.Dir(configs_file)`
+
 
 
 ### `build` 构建二进制程序
