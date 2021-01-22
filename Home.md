@@ -33,9 +33,7 @@ $ cd deer-executor
 $ go get
 $ go run main.go
 ```
-这时候你会发现运行不了...😏
-
-因为判题机有个包依赖`deer-common`，用于存放一些公共的定义和工具函数。先从[github](github.com/LanceLRQ/deer-common)把它克隆下来，然后做软链接到`./pkg`下
+`deer-common`依赖用于存放一些公共的定义和工具函数。如果需要修改，请先从[github](github.com/LanceLRQ/deer-common)把它克隆下来，然后做软链接到`./pkg`下
 
 ```bash
 $ cd ~/github
@@ -43,5 +41,5 @@ $ git clone git@github.com:LanceLRQ/deer-common.git
 $ ln -s ~/github/deer-common ~/github/deer-executor/pkg/deer-common
 ```
 
-然后再返回deer-executor目录下运行或者编译程序吧。
+然后在`go.mod`文件里增加替换指令`replace github.com/LanceLRQ/deer-common@版本 => ./pkg/deer-common`。注意`版本`二字需要替换成当前`go.mod`文件内描述的版本，然后再返回deer-executor目录下运行或者编译程序吧。
 

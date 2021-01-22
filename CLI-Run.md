@@ -22,6 +22,8 @@ OPTIONS:
    --session-id value                                 setup session id
    --session-root value                               setup session root dir
    --library value                                    library root for special judge, contains "testlib.h" and "bits/stdc++.h" etc. (default: "./lib")
+   --log-level value                                  set logs level (debug|info|warn|error)
+   --log                                              output logs to stdout (default: false)
    --help, -h                                         show help (default: false)
 ```
 ### 参数列表
@@ -43,5 +45,9 @@ OPTIONS:
 - `--detail`  在控制台显示每个测试数据的评测详情。正常情况下详情会被删去，确保整洁。（持久化的数据里除外，它们是被完整保存的）
 - `--session-id <id号>`   设置会话ID，非必须，留空默认会用uuid4
 - `--session-root <地址>`   设置会话根目录，留空默认会用`/tmp`，对应的地址是 `/tmp/<session-id>`，设置后的路径也是这样拼接的。
-- `--work-dir <地址>` 解包工作目录，当使用试题包时，可以指定试题包所在目录。否则，试题包会被解压到 `/tmp/<uuid4>` 并在评测结束后自动清理。
+- `--work-dir <地址>` 设置评测工作目录，这个目录下存放了
+  - 当使用试题包时，可以指定试题包需要被解压到哪个目录。否则，试题包会被解压到 `/tmp/<uuid4>` 并在评测结束后自动清理。
+  - 当使用配置文件时，可以指定题目数据所在位置，之后用到的测试数据、特判源代码文件等都会通过这个地址去访问。如果不设置，默认是以配置文件所在的目录作为工作目录。
+- `--log` 输出评测日志到控制台
+- `--log-level value` 设置评测日志的输出等级。默认我们认为 DEBUG < INFO < WARN < ERROR。如果你设置了info，则会输出INFO、WARN、ERROR等级的日志，其他情况如此类推。
 - `--library <地址>` 指定特判程序的头文件和编译引用文件、testlib.h文件等所在的目录，默认是 `./lib` 
