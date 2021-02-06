@@ -1,5 +1,4 @@
-* [[主页|Home]]
-* [[开始使用|Simple-Guide]]
+* [[快速入门|Home]]
 * [[目录说明|Folder]]
 * [[CLI使用说明|CLI]]
     * [[new 创建题目工程|CLI-New]]
@@ -7,6 +6,9 @@
     * [[example 生成配置文件样例|CLI-Example]]
     * [[package 题包管理|CLI-Package]]
     * [[problem 题目工程管理|CLI-Problem]]
+* 先挖个坑
+    * 特殊评测说明
+    * 开发遇到的各种坑
 
 **相关技术文章**
 
