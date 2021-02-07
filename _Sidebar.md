@@ -7,10 +7,10 @@
     * [[package 题包管理|CLI-Package]]
     * [[problem 题目工程管理|CLI-Problem]]
 * 先挖个坑
-    * 特殊评测说明
-    * 题目数据包的结构说明
-    * Result数据的结构说明
-    * 开发遇到的各种坑
+    * [[特殊评测说明|Special-Judge]]
+    * [[题目数据包|Problem-Package]]
+    * [[结果数据包|Result-Package]]
+    * [[踩坑日志|HolyShit]]
 
 **相关技术文章**
 
