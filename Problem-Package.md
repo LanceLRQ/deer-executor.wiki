@@ -1,4 +1,4 @@
-## 题目包
+## 题目数据包
 
  一直以来我们存储题目数据的方式都是直接在文件系统存储题目配置JSON和测试数据文件等的。v2判题机设计上是希望能够在没有OJ参与的情况下进行一次完整的评测，为此设计了一套自己的文件数据结构。
 
@@ -30,9 +30,9 @@ BSZ          Body信息长度
 PCSZ         公钥证书长度
 SSZ          签名长度
 Certificate  证书内容
-Signature 	 签名内容，算法：SHA256(Configs+Body)
+Signature    签名内容，算法：SHA256(Configs+Body)
 Configs      配置内容
-Body				 Body内容，一般是题目的测试数据、特判源代码那些
+Body         Body内容，一般是题目的测试数据、特判源代码那些
 ```
 
 ```go

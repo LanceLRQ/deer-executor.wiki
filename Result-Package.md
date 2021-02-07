@@ -21,9 +21,9 @@ BSZ          Body信息长度
 CSZ          公钥证书长度
 SSZ          签名长度
 Certificate  证书内容
-Signature 	 签名内容，算法：SHA256(Result+Body)
+Signature    签名内容，算法：SHA256(Result+Body)
 Result       结果信息内容
-Body				 Body内容，主要是每个测试数据的运行后的out文件那些
+Body         Body内容，主要是每个测试数据的运行后的out文件那些
 ```
 
 ```go
