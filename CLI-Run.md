@@ -26,6 +26,8 @@ OPTIONS:
    --log                                              output logs to stdout (default: false)
    --help, -h                                         show help (default: false)
 ```
+**重要更新**：`v2.1.0`版本开始run命令将会输出纯JSON格式的文本结果到Stdout中，便于外部程序调度使用。
+
 ### 参数列表
 
 - `<config_file/problem_package>` 题目的配置文件或者是题目数据包文件所在路径

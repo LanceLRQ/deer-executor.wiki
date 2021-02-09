@@ -25,7 +25,7 @@ OPTIONS:
 
 
 
-### `build` 打包一个可以独立运行评测的题包
+### `build` 打包一个可以独立运行评测的题目数据包
 
 ---
 
@@ -40,6 +40,7 @@ OPTIONS:
    --sign, -s                                                   Enable digital sign (GPG) (default: false)
    --gpg-key value, --key value                                 GPG private key file
    --passphrase value, -p value, --password value, --pwd value  GPG private key passphrase
+   --zip, -z                                                    Package as a zip file (default: false)
    --help, -h                                                   show help (default: false)
 ```
 默认的工作目录是以`configs_file`所在的目录，即`work_dir := path.Dir(configs_file)`。打包功能会将工作文件夹内的所有文件和文件夹（bin除外），封装成一个独立的题包文件。
@@ -56,6 +57,7 @@ OPTIONS:
 - `--sign` 对试题包进行GPG签名    
 - `--gpg-key <GPG私钥文件>` 设置GPG私钥文件的地址
 - `--passphrase 密码` 通过参数告知GPG私钥的密码（如果你在命令行里操作，出于安全考虑建议不要使用这个参数）
+- `--zip` 打包题目数据包为Zip格式，便于兼容。使用这个模式时，  `configs_file`路径中的文件名必须是`problem.json` 
 
 
 
@@ -97,7 +99,7 @@ USAGE:
    deer-executor package info [command options] package_file
 
 OPTIONS:
-   --sign      output GPG signature info (default: false)
+   --gpg       output GPG signature info (default: false)
    --help, -h  show help (default: false)
 ```
 #### 参数列表
@@ -106,5 +108,5 @@ OPTIONS:
 
 #### 选项参数说明
 
-- `--sign` 仅查看签名信息
+- `--gpg` 仅查看签名信息
 
