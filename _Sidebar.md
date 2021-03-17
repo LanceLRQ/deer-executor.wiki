@@ -6,10 +6,11 @@
     * [[example 生成配置文件样例|CLI-Example]]
     * [[package 题包管理|CLI-Package]]
     * [[problem 题目工程管理|CLI-Problem]]
-* 先挖个坑
-    * [[特殊评测说明|Special-Judge]]
+* API
+    * [[不使用CLI执行评测|API-Run]]
     * [[题目数据包|Problem-Package]]
     * [[结果数据包|Result-Package]]
+    * [[特殊评测说明|Special-Judge]]
     * [[踩坑日志|HolyShit]]
 
 **相关技术文章**
