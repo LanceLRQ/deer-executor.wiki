@@ -17,13 +17,13 @@ package main
 
 import (
     "fmt"
-    "github.com/LanceLRQ/deer-common/logger"
-    "github.com/LanceLRQ/deer-common/utils"
+    "github.com/LanceLRQ/deer-executor/v2/common/logger"
+    "github.com/LanceLRQ/deer-executor/v2/common/utils"
     "github.com/LanceLRQ/deer-executor/v2/client/run"
 )
 
 func main()  {
-    runOption := run.RunOption{
+    runOption := run.JudgementRunOption{
         Clean: true,
         ShowLog: false,
         LogLevel: logger.LogLevelDebug,
@@ -32,7 +32,7 @@ func main()  {
         Language: "auto",
         LibraryDir: "/www/data/libs",
         CodePath: "/www/data/codes/1.c",
-        SessionId: "",
+        SessionID: "",
         SessionRoot: "",
       	Persistence: nil,
     }
@@ -48,15 +48,15 @@ func main()  {
 ### 定义
 
 ```go
-func StartJudgement(options *RunOption) (*executor.JudgeSession, *commonStructs.JudgeResult, error)
+func StartJudgement(options *JudgementRunOption) (*executor.JudgeSession, *commonStructs.JudgeResult, error)
 ```
 
 由于StartJudgement会自动完成一次评测操作，原则上不要再去操作JudgeSession了。这里返回是方便你在某些情况下去获取一些信息。另外若Clean没有启用，你可以在评测结束后调用session.Clean()清理会话。
 
-### RunOptions说明
+### JudgementRunOption说明
 
 ```
-type RunOption struct {
+type JudgementRunOption struct {
     Persistence     *persistence.JudgeResultPersisOptions			// 持久化选项
     Clean           bool				// true则自动清理会话目录
     ConfigFile      string			// 配置文件路径
@@ -66,7 +66,7 @@ type RunOption struct {
     Language        string			// 评测语言（auto为自动按文件后缀检测）
     LibraryDir      string			// Lib文件夹，用于特殊评测下和checker等一起编译。非特殊评测可以留空，否则报错。
     CodePath        string			// 被测代码路径
-    SessionId       string			// 会话ID，留空会自动生成一个UUID代替
+    SessionID       string			// 会话ID，留空会自动生成一个UUID代替
     SessionRoot     string			// 会话工作目录，留空默认/tmp，可以自定义
 }
 
